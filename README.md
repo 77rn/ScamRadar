@@ -1,41 +1,70 @@
 # ScamRadar
 
-AI-powered digital scam investigation platform.
+**AI-powered digital scam investigation platform**
 
-ScamRadar investigates suspicious links using domain intelligence,
-threat intelligence and AI-assisted evidence analysis.
-
-## Current Progress
-
-### Day 1 - Backend Foundation
-- FastAPI application setup
-- SQLite database integration
-- URL validation and normalization
-- RDAP domain registration lookup
-- Investigation creation API
-- Investigation retrieval API
+ScamRadar helps users investigate suspicious links received through WhatsApp, SMS, emails, social media, and other online sources. It collects evidence from multiple security intelligence services and will use AI to explain potential risks.
 
 ## Tech Stack
 
-- Python 3.11
+### Backend
+- Python
 - FastAPI
 - SQLAlchemy
 - SQLite
-- HTTPX
+- Pydantic
+
+### Investigation & Intelligence
+- RDAP – Domain registration information
+- URLhaus – Malware URL threat intelligence
+- DNS – Domain infrastructure analysis
+- urlscan.io – Historical website scan results
+- HTTPX – Asynchronous HTTP requests
+- dnspython – DNS record lookups
+
+### AI (Upcoming)
+- Google Gemini
 - LangChain
 - LangGraph
-- Gemini API (planned)
 
-## Running Locally
+### Frontend (Upcoming)
+- React
+- Vite
+- Tailwind CSS
 
-```bash
-cd backend
-python -m venv venv
+## Current Progress
 
+### Day 1 – Backend Foundation
+- Set up FastAPI backend.
+- Configured SQLite database with SQLAlchemy.
+- Implemented URL validation and normalization.
+- Integrated RDAP for domain registration lookup.
+- Created investigation API endpoints.
+- Implemented investigation storage and retrieval.
 
-pip install -r requirements.txt
+### Day 2 – Multi-source Evidence Collection
+- Created a standardized Evidence and SourceResult schema.
+- Integrated URLhaus for known malware URL lookups.
+- Implemented DNS record collection (A, AAAA, MX, NS, TXT).
+- Integrated urlscan.io historical scan search.
+- Implemented concurrent investigation using asyncio.
+- Combined results from multiple intelligence sources.
+- Stored investigation source results in SQLite.
+- Added environment-based API configuration.
 
+## Project Structure
 
-uvicorn app.main:app --reload
-
-
+```text
+ScamRadar/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── routes/
+│   │   ├── database/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── config.py
+│   │   └── main.py
+│   ├── requirements.txt
+│   └── .env
+├── .gitignore
+└── README.md
