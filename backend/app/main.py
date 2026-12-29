@@ -2,12 +2,24 @@
 from fastapi import FastAPI
 
 from app.database.database import Base, engine
+from sqlalchemy import inspect, text
 from app.database import models
 from app.api.routes.investigation import router as investigation_router
 
 
 # Create database tables.
 Base.metadata.create_all(bind=engine)
+
+columns = {
+    column["name"]
+    for column in inspect(engine).get_columns("investigations")
+}
+
+if "source_results" not in columns:
+    with engine.begin() as connection:
+        connection.execute(
+            text("ALTER TABLE investigations ADD COLUMN source_results JSON")
+        )
 
 app = FastAPI(
     title="ScamRadar API",

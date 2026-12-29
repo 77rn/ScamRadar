@@ -13,6 +13,7 @@ from app.services.url_service import (
     URLValidationError
 )
 from app.services.rdap_service import lookup_domain
+from app.services.investigation_service import collect_evidence
 
 
 router = APIRouter(
@@ -21,30 +22,34 @@ router = APIRouter(
 )
 
 
-@router.post(
-    "/",
-    response_model=InvestigationResponse,
-    status_code=201
-)
-def create_investigation(
-    request: InvestigationRequest,
+
+@router.post("/", response_model=InvestigationResponse, status_code=201)
+async def create_investigation(
+    payload: InvestigationRequest,
     db: Session = Depends(get_db)
 ):
-    try:
-        normalized_url, domain = normalize_url(request.url)
-    except URLValidationError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+    normalized_url, domain = normalize_url(payload.url)
 
-    # Retrieve domain registration information.
+    # Existing RDAP lookup
     rdap_result = lookup_domain(domain)
 
+    # New multi-source investigation
+    source_results = await collect_evidence(
+        normalized_url,
+        domain
+    )
+
     investigation = Investigation(
-        submitted_url=request.url,
+        submitted_url=payload.url,
         normalized_url=normalized_url,
         domain=domain,
         status="completed",
-        rdap_status=rdap_result["status"],
-        rdap_data=rdap_result
+        rdap_status=rdap_result.get("status", "unavailable"),
+        rdap_data=rdap_result,
+        source_results=[
+            result.model_dump(mode="json")
+            for result in source_results
+        ]
     )
 
     db.add(investigation)
@@ -52,6 +57,7 @@ def create_investigation(
     db.refresh(investigation)
 
     return investigation
+
 
 
 @router.get(

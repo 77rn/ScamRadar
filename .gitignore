@@ -4,9 +4,10 @@ __pycache__/
 venv/
 .venv/
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
+!.env.example
 
 # Database
 *.db
