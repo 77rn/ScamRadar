@@ -14,7 +14,6 @@ async def check_urlscan(domain: str) -> SourceResult:
     if settings.URLSCAN_API_KEY:
         headers["api-key"] = settings.URLSCAN_API_KEY
 
-    headers = {"api-key": settings.URLSCAN_API_KEY}
     params = {"q": f"domain:{domain}", "size": 5}
 
     try:
@@ -46,6 +45,8 @@ async def check_urlscan(domain: str) -> SourceResult:
 
             score = urlscan_verdict.get("score")
             categories = urlscan_verdict.get("categories", [])
+
+            
 
             has_positive_score = (
                 isinstance(score, (int, float)) and score > 0
