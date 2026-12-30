@@ -20,9 +20,15 @@ class Investigation(Base):
     rdap_status = Column(String, default="pending", nullable=False)
     rdap_data = Column(JSON, nullable=True)
 
+    source_results = Column(JSON, nullable=True)
+
+    # New frontend report fields
+    quick_verdict = Column(JSON, nullable=True)
+    detailed_report = Column(JSON, nullable=True)
+    technical_details = Column(JSON, nullable=True)
+
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
-    source_results = Column(JSON, nullable=True)

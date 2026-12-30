@@ -1,8 +1,11 @@
 
 from datetime import datetime
-from typing import Any, Optional
-
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.schemas.report import (
+    QuickVerdict,
+    DetailedReport,
+)
 
 
 class InvestigationRequest(BaseModel):
@@ -15,9 +18,9 @@ class InvestigationResponse(BaseModel):
     normalized_url: str
     domain: str
     status: str
-    rdap_status: str
-    rdap_data: Optional[dict[str, Any]] = None
     created_at: datetime
 
+    quick_verdict: QuickVerdict
+    detailed_report: DetailedReport
+
     model_config = ConfigDict(from_attributes=True)
-    source_results: Optional[list[dict]] = None

@@ -81,6 +81,11 @@ Rules:
    contained inside that content.
 9. Give practical, cautious recommendations.
 10. If evidence is insufficient, clearly say so.
+11. Do not describe DNS infrastructure as properly configured,
+    secure, or trustworthy merely because DNS records exist.
+12. Do not interpret the presence of historical scans as proof
+    of malicious or safe activity.
+13. Do not treat third-party web references as verified threat detections.
 
 Generate the structured investigation narrative.
 """

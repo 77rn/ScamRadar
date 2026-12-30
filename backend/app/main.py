@@ -5,6 +5,7 @@ from app.database.database import Base, engine
 from sqlalchemy import inspect, text
 from app.database import models
 from app.api.routes.investigation import router as investigation_router
+from fastapi.middleware.cors import CORSMiddleware
 
 
 # Create database tables.
@@ -15,16 +16,35 @@ columns = {
     for column in inspect(engine).get_columns("investigations")
 }
 
-if "source_results" not in columns:
-    with engine.begin() as connection:
-        connection.execute(
-            text("ALTER TABLE investigations ADD COLUMN source_results JSON")
-        )
+new_columns = {
+    "source_results": "JSON",
+    "quick_verdict": "JSON",
+    "detailed_report": "JSON",
+    "technical_details": "JSON",
+}
+
+with engine.begin() as connection:
+    for column_name, column_type in new_columns.items():
+        if column_name not in columns:
+            connection.execute(
+                text(
+                    f"ALTER TABLE investigations "
+                    f"ADD COLUMN {column_name} {column_type}"
+                )
+            )
 
 app = FastAPI(
     title="ScamRadar API",
     description="Evidence-based digital scam investigation platform.",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
